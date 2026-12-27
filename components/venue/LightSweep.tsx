@@ -45,7 +45,7 @@ export default function LightSweep({ mode = "peak" }: { mode?: LightMode }) {
       />
       <pointLight
         position={[-5, 0, 0]}
-        color="#ffffff"
+        color="#f1f7f3"
         intensity={whiteIntensity}
         distance={14}
       />

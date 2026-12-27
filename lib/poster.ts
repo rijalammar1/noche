@@ -10,18 +10,17 @@ import type { Ctx } from "./canvas-utils";
 import { EVENT_PHOTOS } from "./data/poster-photos";
 import { formatDayMonth } from "./format";
 import type { Locale } from "./i18n/locale";
-import { ACCENT, accentRgba } from "./theme";
+import { ACCENT, BASE, accentRgba } from "./theme";
 import type { NightEvent } from "./types";
 
 export const POSTER_W = 1080;
 export const POSTER_H = 1350;
 
-const INK = "#070707";
 const PAD = 72;
 const MAX_SUPPORT_ACTS = 2;
 
 export interface PosterOptions {
-  /** Highlighted banner at the bottom, e.g. "Table V1 · 4 guests · NCT-AB12C". */
+  /** Highlighted banner at the bottom, e.g. "Table V1 · 4 guests · NCH-AB12C". */
   note?: string;
   locale?: Locale;
   doors?: string;
@@ -83,7 +82,7 @@ export async function drawPoster(
         ),
       )
     : null;
-  const muted = photo ? "rgba(255,255,255,.78)" : "rgba(255,255,255,.55)";
+  const muted = photo ? "rgba(241,247,243,.78)" : "rgba(241,247,243,.55)";
 
   canvas.width = Math.round(POSTER_W * scale);
   canvas.height = Math.round(POSTER_H * scale);
@@ -96,7 +95,7 @@ export async function drawPoster(
   ctx.textBaseline = "alphabetic";
 
   // background: photo under a dark gradient, or plain ink when there is no photo
-  ctx.fillStyle = INK;
+  ctx.fillStyle = BASE.ink;
   ctx.fillRect(0, 0, POSTER_W, POSTER_H);
   if (photo) {
     drawCover(ctx, photo, POSTER_W, POSTER_H);
@@ -112,11 +111,11 @@ export async function drawPoster(
 
   // wordmark + doors
   ctx.textAlign = "left";
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = BASE.light;
   ctx.font = `44px ${display}`;
   spacing(ctx, 2);
-  ctx.fillText("NOCTURNE", PAD, PAD + 40);
-  const wordmarkW = ctx.measureText("NOCTURNE").width;
+  ctx.fillText("NOCHE", PAD, PAD + 40);
+  const wordmarkW = ctx.measureText("NOCHE").width;
   ctx.fillStyle = ACCENT;
   ctx.fillText(".", PAD + wordmarkW + 2, PAD + 40);
 
@@ -130,36 +129,36 @@ export async function drawPoster(
     PAD + 36,
   );
 
-  // date
+  // date (the display face is wide, so the numerals are smaller than they used to be)
   const { day, month } = formatDayMonth(event.date, options.locale);
   ctx.textAlign = "left";
   spacing(ctx, 0);
   ctx.fillStyle = ACCENT;
-  ctx.font = `400px ${display}`;
-  ctx.fillText(day, PAD - 8, 560);
+  ctx.font = `300px ${display}`;
+  ctx.fillText(day, PAD - 8, 520);
   const monthX = PAD + ctx.measureText(day).width + 28;
 
   ctx.fillStyle = muted;
   ctx.font = `600 24px ${text}`;
   spacing(ctx, 6);
-  ctx.fillText(event.date.slice(0, 4), monthX, 440);
+  ctx.fillText(event.date.slice(0, 4), monthX, 400);
 
-  ctx.fillStyle = "#fff";
-  ctx.font = `130px ${display}`;
+  ctx.fillStyle = BASE.light;
+  ctx.font = `100px ${display}`;
   spacing(ctx, 0);
-  ctx.fillText(month, monthX, 560);
+  ctx.fillText(month, monthX, 520);
 
   // title + theme
-  ctx.fillStyle = "#fff";
+  ctx.fillStyle = BASE.light;
   fit(ctx, event.title.toUpperCase(), display, contentW, 150);
-  ctx.fillText(event.title.toUpperCase(), PAD, 720);
+  ctx.fillText(event.title.toUpperCase(), PAD, 680);
 
   ctx.fillStyle = muted;
   fit(ctx, event.theme, text, contentW, 30);
-  ctx.fillText(event.theme, PAD, 770);
+  ctx.fillText(event.theme, PAD, 735);
 
-  ctx.fillStyle = "rgba(255,255,255,.25)";
-  ctx.fillRect(PAD, 810, contentW, 2);
+  ctx.fillStyle = "rgba(241,247,243,.25)";
+  ctx.fillRect(PAD, 775, contentW, 2);
 
   // lineup: headliner large, the rest as rows
   const headliner = event.lineup.find((a) => a.headliner);
@@ -167,30 +166,29 @@ export async function drawPoster(
     .filter((a) => a !== headliner)
     .slice(0, MAX_SUPPORT_ACTS);
 
-  let y = 870;
+  let y = 835;
   if (headliner) {
     ctx.fillStyle = ACCENT;
     ctx.font = `600 20px ${text}`;
     spacing(ctx, 6);
     ctx.fillText((options.headliner ?? "Headliner").toUpperCase(), PAD, y);
 
-    ctx.fillStyle = "#fff";
-    fit(ctx, headliner.dj.toUpperCase(), display, contentW, 130);
-    ctx.fillText(headliner.dj.toUpperCase(), PAD, y + 120);
+    ctx.fillStyle = BASE.light;
+    fit(ctx, headliner.dj.toUpperCase(), display, contentW, 120);
+    ctx.fillText(headliner.dj.toUpperCase(), PAD, y + 125);
 
     ctx.fillStyle = muted;
     ctx.font = `600 26px ${text}`;
     spacing(ctx, 4);
-    ctx.fillText(`${headliner.start} – ${headliner.end}`, PAD, y + 168);
-    y += 240;
+    ctx.fillText(`${headliner.start} – ${headliner.end}`, PAD, y + 175);
+    y += 250;
   }
 
   others.forEach((act, i) => {
     const rowY = y + i * 64;
     ctx.textAlign = "left";
-    ctx.fillStyle = "#fff";
-    ctx.font = `54px ${display}`;
-    spacing(ctx, 0);
+    ctx.fillStyle = BASE.light;
+    fit(ctx, act.dj.toUpperCase(), display, contentW - 330, 46);
     ctx.fillText(act.dj.toUpperCase(), PAD, rowY);
 
     ctx.textAlign = "right";
@@ -205,10 +203,10 @@ export async function drawPoster(
   if (options.note) {
     ctx.fillStyle = ACCENT;
     ctx.fillRect(PAD, 1216, contentW, 62);
-    ctx.fillStyle = INK;
+    ctx.fillStyle = BASE.ink;
     ctx.textAlign = "center";
-    fit(ctx, options.note.toUpperCase(), display, contentW - 48, 34);
-    ctx.fillText(options.note.toUpperCase(), POSTER_W / 2, 1259);
+    fit(ctx, options.note.toUpperCase(), display, contentW - 48, 30);
+    ctx.fillText(options.note.toUpperCase(), POSTER_W / 2, 1258);
   }
   ctx.textAlign = "left";
   ctx.fillStyle = muted;
@@ -219,7 +217,7 @@ export async function drawPoster(
 export async function downloadPoster(
   event: NightEvent,
   options: PosterOptions = {},
-  filename = `nocturne-${event.date}.png`,
+  filename = `noche-${event.date}.png`,
 ) {
   // A canvas that is not on the page: always drawn at full size.
   const canvas = document.createElement("canvas");

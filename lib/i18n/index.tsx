@@ -14,7 +14,7 @@ import { id } from "./id";
 import type { Locale } from "./locale";
 
 const DICTS: Record<Locale, Dict> = { en, id };
-const STORAGE_KEY = "nocturne-locale";
+const STORAGE_KEY = "noche-locale";
 
 interface I18n {
   locale: Locale;

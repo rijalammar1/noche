@@ -52,7 +52,7 @@ export default function EventCard({ event }: { event: NightEvent }) {
     if (flyerUrl) {
       const link = document.createElement("a");
       link.href = flyerUrl;
-      link.download = flyerUrl.split("/").pop() ?? `nocturne-${event.date}.jpg`;
+      link.download = flyerUrl.split("/").pop() ?? `noche-${event.date}.jpg`;
       link.click();
     } else {
       void downloadPoster(shown, options);

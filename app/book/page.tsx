@@ -1,7 +1,7 @@
 import Reservation from "@/components/Reservation";
 import { EVENTS } from "@/lib/data";
 
-export const metadata = { title: "Book a table — NOCTURNE" };
+export const metadata = { title: "Book a table — NOCHE" };
 
 interface BookPageProps {
   searchParams: Promise<{ event?: string | string[] }>;

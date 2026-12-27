@@ -1,4 +1,4 @@
-export type PaletteId = "lime" | "ember" | "magenta" | "ice";
+export type PaletteId = "noche" | "lime" | "ember" | "magenta" | "ice";
 
 interface Palette {
   name: string;
@@ -10,6 +10,12 @@ interface Palette {
 
 /** Add your own entry here, then point ACTIVE_PALETTE at it. */
 export const PALETTES: Record<PaletteId, Palette> = {
+  noche: {
+    name: "Noche",
+    accent: "#16e365",
+    hover: "#4aee8a",
+    rgb: [22, 227, 101],
+  },
   lime: {
     name: "Lime",
     accent: "#c6ff00",
@@ -36,8 +42,16 @@ export const PALETTES: Record<PaletteId, Palette> = {
   },
 };
 
-/** The palette the whole site uses. Change this one word to re-colour everything. */
-export const ACTIVE_PALETTE: PaletteId = "lime";
+/** The palette the whole site uses. Change this one word to re-colour the accent. */
+export const ACTIVE_PALETTE: PaletteId = "noche";
+
+/** Base colours of the site: near-black surfaces and the light text colour (from the Noche palette). */
+export const BASE = {
+  ink: "#080f0f",
+  coal: "#0d1616",
+  steel: "#142020",
+  light: "#f1f7f3",
+};
 
 export const palette = PALETTES[ACTIVE_PALETTE];
 export const ACCENT = palette.accent;
@@ -69,5 +83,5 @@ export const photoHueShift = Math.round(
   (hueOf(palette.rgb) - HERO_PHOTO_HUE + 360) % 360,
 );
 
-/** Overrides the Tailwind colour tokens (bg-acid, text-acid, border-acid...) and the photo tint for the whole site. */
-export const THEME_CSS = `:root{--color-acid:${palette.accent};--color-acid-hover:${palette.hover};--photo-hue:${photoHueShift}deg}`;
+/** Overrides the Tailwind colour tokens (bg-acid, bg-ink, text-white...) and the photo tint for the whole site. */
+export const THEME_CSS = `:root{--color-acid:${palette.accent};--color-acid-hover:${palette.hover};--color-ink:${BASE.ink};--color-coal:${BASE.coal};--color-steel:${BASE.steel};--color-white:${BASE.light};--photo-hue:${photoHueShift}deg}`;

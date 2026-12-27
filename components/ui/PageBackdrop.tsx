@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 
 /** localStorage key holding "lite" or "full". Set from the console to force a tier; set automatically when the page cannot keep up. */
-const QUALITY_KEY = "nocturne-quality";
+const QUALITY_KEY = "noche-quality";
 /** A frame slower than this (about 35fps) counts as dropped. */
 const SLOW_FRAME_MS = 28;
 /** Hydration and the intro always cost frames, so nothing is judged before this. */

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Inter } from "next/font/google";
+import { Inter, Michroma } from "next/font/google";
 import AgeGate from "@/components/layout/AgeGate";
 import Intro from "@/components/layout/Intro";
 import Konami from "@/components/layout/Konami";
@@ -7,20 +7,21 @@ import MiniPlayer from "@/components/sound/MiniPlayer";
 import { SoundProvider } from "@/components/sound/SoundProvider";
 import { AGE_FLAG_SCRIPT } from "@/lib/age";
 import { LocaleProvider } from "@/lib/i18n";
-import { THEME_CSS } from "@/lib/theme";
+import { BASE, THEME_CSS } from "@/lib/theme";
 import "./globals.css";
 import "./effects.css";
 
-const anton = Anton({
+// Display font. The CSS variable keeps its old name (--font-anton) so the font-display class and the poster canvases pick it up unchanged.
+const display = Michroma({
   weight: "400",
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-anton",
 });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://nocturne-rouge-beta.vercel.app";
-const TITLE = "NOCTURNE — Table Reservations";
+const TITLE = "NOCHE — Table Reservations";
 const DESCRIPTION =
   "Underground electronic nights. Pick your night, choose your table in 3D and schedule your drinks.";
 
@@ -32,17 +33,17 @@ export const metadata: Metadata = {
     title: TITLE,
     description: DESCRIPTION,
     type: "website",
-    siteName: "NOCTURNE",
+    siteName: "NOCHE",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#070707",
+  themeColor: BASE.ink,
   colorScheme: "dark",
 };
 
 /** Runs before first paint so returning visitors never see the intro flash. */
-const INTRO_FLAG = `(function(){var r=document.documentElement;try{var skip=sessionStorage.getItem('nocturne-intro-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches;r.dataset.intro=skip?'seen':'play'}catch(e){r.dataset.intro='seen'}})()`;
+const INTRO_FLAG = `(function(){var r=document.documentElement;try{var skip=sessionStorage.getItem('noche-intro-seen')||matchMedia('(prefers-reduced-motion: reduce)').matches;r.dataset.intro=skip?'seen':'play'}catch(e){r.dataset.intro='seen'}})()`;
 
 export default function RootLayout({
   children,
@@ -52,7 +53,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${anton.variable} ${inter.variable}`}
+      className={`${display.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
       <head>

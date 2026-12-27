@@ -1,8 +1,8 @@
 export const MIN_AGE = 18;
-export const AGE_STORAGE_KEY = "nocturne-age";
-export const AGE_DENIED_KEY = "nocturne-age-denied";
+export const AGE_STORAGE_KEY = "noche-age";
+export const AGE_DENIED_KEY = "noche-age-denied";
 export const AGE_REMEMBER_DAYS = 30;
-export const AGE_EVENT = "nocturne-age-ok";
+export const AGE_EVENT = "noche-age-ok";
 
 /**
  * Runs before first paint and sets html[data-age] to "ok", "denied" or "ask",

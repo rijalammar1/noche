@@ -35,7 +35,7 @@ export default function FloorPlanScenery() {
           <path
             d="M1 0H0V1"
             fill="none"
-            stroke="#fff"
+            stroke="#f1f7f3"
             strokeOpacity=".04"
             strokeWidth=".04"
           />

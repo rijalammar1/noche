@@ -70,8 +70,8 @@ export default function ZoneShowcase({
               className="absolute inset-0"
               style={{
                 background: selected
-                  ? "linear-gradient(to top, #070707 6%, rgb(7 7 7 / .45) 55%, rgb(7 7 7 / .15))"
-                  : "linear-gradient(to top, rgb(7 7 7 / .85), rgb(7 7 7 / .3))",
+                  ? "linear-gradient(to top, #080f0f 6%, rgb(8 15 15 / .45) 55%, rgb(8 15 15 / .15))"
+                  : "linear-gradient(to top, rgb(8 15 15 / .85), rgb(8 15 15 / .3))",
               }}
             />
 
@@ -87,11 +87,11 @@ export default function ZoneShowcase({
                   0{i + 1}
                 </span>
                 <span className="absolute inset-x-0 bottom-4 hidden justify-center md:flex">
-                  <span className="rotate-180 font-display text-2xl [writing-mode:vertical-rl]">
+                  <span className="rotate-180 font-display text-sm [writing-mode:vertical-rl]">
                     {text.name.toUpperCase()}
                   </span>
                 </span>
-                <span className="absolute inset-0 flex items-center px-4 font-display text-2xl md:hidden">
+                <span className="absolute inset-0 flex items-center px-4 font-display text-lg md:hidden">
                   {text.name.toUpperCase()}
                 </span>
               </>
@@ -105,7 +105,7 @@ export default function ZoneShowcase({
                 <span className="label !text-acid">0{i + 1}</span>
                 <div>
                   <h3
-                    className={`font-display leading-[.95] ${compact ? "text-4xl md:text-5xl" : "text-5xl md:text-7xl"}`}
+                    className={`font-display leading-[1.05] ${compact ? "text-2xl md:text-3xl" : "text-3xl md:text-5xl"}`}
                   >
                     {text.name.toUpperCase()}
                   </h3>
@@ -121,7 +121,7 @@ export default function ZoneShowcase({
                       {facts.map(([label, value]) => (
                         <div key={label}>
                           <dd
-                            className={`font-display tabular-nums ${compact ? "text-xl" : "text-2xl"}`}
+                            className={`font-display tabular-nums ${compact ? "text-base" : "text-xl"}`}
                           >
                             {value}
                           </dd>

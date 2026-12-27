@@ -7,7 +7,7 @@ import VenueInfo from "@/components/venue/VenueInfo";
 import VenueStory from "@/components/venue/VenueStory";
 import VibeMatcher from "@/components/venue/VibeMatcher";
 
-export const metadata = { title: "The club — NOCTURNE" };
+export const metadata = { title: "The club — NOCHE" };
 
 export default function VenuePage() {
   return (

@@ -9,6 +9,7 @@ import { HOME } from "@/lib/i18n/home";
 import { HOW } from "@/lib/i18n/how";
 import { MENU } from "@/lib/i18n/menu";
 import LanguageToggle from "./LanguageToggle";
+import Logo from "@/components/ui/Logo";
 
 export default function SiteHeader() {
   const hiddenOnScroll = useHeaderHidden();
@@ -69,12 +70,8 @@ export default function SiteHeader() {
           hiddenOnScroll && !open ? "-translate-y-full" : ""
         } ${solid ? "border-white/10 bg-ink/80 backdrop-blur-xl" : "border-transparent bg-transparent"}`}
       >
-        <Link
-          href="/"
-          onClick={close}
-          className="font-display text-2xl tracking-wider"
-        >
-          NOCTURNE<span className="text-acid">.</span>
+        <Link href="/" onClick={close} aria-label="Noche">
+          <Logo />
         </Link>
 
         <nav className="flex items-center gap-4 sm:gap-7">

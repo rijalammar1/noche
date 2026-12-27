@@ -1,5 +1,5 @@
 export const VENUE_FACTS: [label: string, value: string][] = [
-  ["Address", "Jl. Nocturne No. 1"],
+  ["Address", "Jl. Noche No. 1"],
   ["Open", "Fri & Sat · 21:00 – 04:00"],
   ["Capacity", "600 guests"],
   ["Age", "18+ · valid ID"],

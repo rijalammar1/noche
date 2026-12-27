@@ -53,7 +53,7 @@ export function parseInvite(
   const arrival = first(params.a) ?? "";
 
   if (!event || !table) return null;
-  if (!/^NCT-[A-Z0-9]{1,8}$/.test(code)) return null;
+  if (!/^NCH-[A-Z0-9]{1,8}$/.test(code)) return null;
   if (!Number.isInteger(guests) || guests < 1 || guests > MAX_GUESTS)
     return null;
   if (!ARRIVAL_SLOTS.includes(arrival)) return null;

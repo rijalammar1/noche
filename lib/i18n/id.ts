@@ -228,7 +228,7 @@ export const id: Dict = {
     goodToKnow: "PERLU DIKETAHUI",
     faqTitle: "FAQ",
     facts: [
-      { label: "Alamat", value: "Jl. Nocturne No. 1" },
+      { label: "Alamat", value: "Jl. Noche No. 1" },
       { label: "Buka", value: "Jumat & Sabtu · 21:00 – 04:00" },
       { label: "Kapasitas", value: "600 tamu" },
       { label: "Usia", value: "18+ · ID valid" },
@@ -328,7 +328,7 @@ export const id: Dict = {
       ticket: "Rp 150.000",
     },
     e11: {
-      theme: "Satu tahun NOCTURNE, keempat zona dibuka",
+      theme: "Satu tahun NOCHE, keempat zona dibuka",
       ticket: "Rp 500.000 · khusus meja",
     },
   },

@@ -174,7 +174,7 @@ export default function VibeMatcher() {
                 className="absolute inset-0"
                 style={{
                   background:
-                    "linear-gradient(90deg, #070707 8%, rgb(7 7 7 / .55) 70%, rgb(7 7 7 / .35))",
+                    "linear-gradient(90deg, #080f0f 8%, rgb(8 15 15 / .55) 70%, rgb(8 15 15 / .35))",
                 }}
               />
               <div key={result.zone.id} className="rise relative">

@@ -22,7 +22,7 @@ export default function MenuImage({
         className={`grid place-items-center bg-steel text-6xl ${className}`}
         style={{
           backgroundImage:
-            "radial-gradient(circle at 50% 40%, rgb(198 255 0 / .12), transparent 65%)",
+            "radial-gradient(circle at 50% 40%, rgb(22 227 101 / .12), transparent 65%)",
         }}
       >
         {emoji}

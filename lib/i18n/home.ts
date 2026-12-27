@@ -42,7 +42,7 @@ export const HOME: Record<Locale, HomeText> = {
     hero: {
       eyebrow: "Underground electronic nights",
       welcome: "WELCOME TO",
-      name: "NOCTURNE.",
+      name: "NOCHE.",
       body: "A club built around the music, the room and the people in it. Pick your night, choose your table and we take care of the rest.",
       tags: ["Open Fri & Sat", "18+ only", "Smart casual"],
       reserve: "Reserve a table",
@@ -53,7 +53,7 @@ export const HOME: Record<Locale, HomeText> = {
       title1: "MORE THAN A ",
       title2: "DANCE FLOOR.",
       paragraphs: [
-        "NOCTURNE is an underground electronic music club with one idea at its core: the night should feel effortless from the moment you decide to come. Four distinct zones, one full-range sound system, and resident and international DJs every Friday and Saturday.",
+        "NOCHE is an underground electronic music club with one idea at its core: the night should feel effortless from the moment you decide to come. Four distinct zones, one full-range sound system, and resident and international DJs every Friday and Saturday.",
         "We built the booking to match the room. Walk the venue in 3D, sit at your table before you arrive, schedule when every drink and plate reaches you, and split the bill with your crew. All that is left is to show up.",
       ],
       hours: "Doors 21:00 · Last call 03:00",
@@ -73,7 +73,7 @@ export const HOME: Record<Locale, HomeText> = {
     },
     why: {
       title1: "WHY ",
-      title2: "NOCTURNE.",
+      title2: "NOCHE.",
       items: [
         {
           title: "Pick your exact table",
@@ -106,7 +106,7 @@ export const HOME: Record<Locale, HomeText> = {
     hero: {
       eyebrow: "Malam elektronik underground",
       welcome: "SELAMAT DATANG DI",
-      name: "NOCTURNE.",
+      name: "NOCHE.",
       body: "Klub yang dibangun di sekitar musik, ruangan, dan orang-orang di dalamnya. Pilih malammu, pilih mejamu, sisanya biar kami yang urus.",
       tags: ["Buka Jumat & Sabtu", "Khusus 18+", "Smart casual"],
       reserve: "Pesan meja",
@@ -117,7 +117,7 @@ export const HOME: Record<Locale, HomeText> = {
       title1: "LEBIH DARI SEKADAR ",
       title2: "LANTAI DANSA.",
       paragraphs: [
-        "NOCTURNE adalah klub musik elektronik underground dengan satu gagasan: malammu harus terasa mulus sejak kamu memutuskan untuk datang. Empat zona berbeda, satu sound system full-range, dan DJ residen maupun internasional setiap Jumat dan Sabtu.",
+        "NOCHE adalah klub musik elektronik underground dengan satu gagasan: malammu harus terasa mulus sejak kamu memutuskan untuk datang. Empat zona berbeda, satu sound system full-range, dan DJ residen maupun internasional setiap Jumat dan Sabtu.",
         "Sistem pemesanannya kami buat sesuai ruangannya. Jelajahi venue dalam 3D, duduk di mejamu sebelum tiba, jadwalkan kapan setiap minuman dan hidangan datang, dan patungan dengan teman-temanmu. Tinggal datang saja.",
       ],
       hours: "Pintu buka 21:00 · Last call 03:00",
@@ -132,7 +132,7 @@ export const HOME: Record<Locale, HomeText> = {
     },
     why: {
       title1: "KENAPA ",
-      title2: "NOCTURNE.",
+      title2: "NOCHE.",
       items: [
         {
           title: "Pilih meja yang persis",

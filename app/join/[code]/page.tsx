@@ -4,7 +4,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 import { parseInvite } from "@/lib/invite";
 import type { RawParams } from "@/lib/invite";
 
-export const metadata = { title: "You’re invited — NOCTURNE" };
+export const metadata = { title: "You’re invited — NOCHE" };
 
 interface JoinPageProps {
   params: Promise<{ code: string }>;

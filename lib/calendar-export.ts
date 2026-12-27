@@ -20,9 +20,9 @@ export function buildIcs(
   return [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//NOCTURNE//Reservations//EN",
+    "PRODID:-//NOCHE//Reservations//EN",
     "BEGIN:VEVENT",
-    `UID:${code}@nocturne`,
+    `UID:${code}@noche`,
     `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d{3}/g, "")}`,
     `DTSTART:${local(event.date, arrival)}`,
     `DTEND:${local(event.date, arrival, 5)}`,
@@ -40,7 +40,7 @@ export function downloadIcs(summary: BookingSummary, code: string) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.href = url;
-  link.download = `nocturne-${code}.ics`;
+  link.download = `noche-${code}.ics`;
   link.click();
   URL.revokeObjectURL(url);
 }

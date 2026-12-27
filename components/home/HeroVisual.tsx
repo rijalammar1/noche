@@ -58,7 +58,7 @@ export default function HeroVisual() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, #070707 3%, rgb(7 7 7 / .35) 38%, transparent 70%)",
+            "linear-gradient(to top, #080f0f 3%, rgb(8 15 15 / .35) 38%, transparent 70%)",
         }}
       />
 

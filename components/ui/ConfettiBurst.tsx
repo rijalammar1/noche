@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import { ACCENT } from "../venue/constants";
 
-const COLORS = [ACCENT, "#ffffff", "#ffb020", "#e8e8e8"];
+const COLORS = [ACCENT, "#f1f7f3", "#ffb020", "#e8e8e8"];
 const COUNT = 140;
 const DURATION_MS = 3200;
 const FADE_MS = 700;

@@ -60,7 +60,7 @@ export default function BillBreakdown({ bill }: { bill: Bill }) {
         >
           <div className="flex items-center justify-between border-b border-dashed border-black/30 pb-3">
             <span className="font-display text-2xl tracking-wider">
-              NOCTURNE.
+              NOCHE.
             </span>
             <span className="border border-black/60 px-2 py-0.5 text-[10px] uppercase tracking-[.2em]">
               {r.stamp}

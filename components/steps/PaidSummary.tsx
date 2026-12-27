@@ -19,19 +19,19 @@ export default function PaidSummary({
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
-        <span className="-rotate-6 border-2 border-acid px-2 py-0.5 font-display text-lg uppercase tracking-widest text-acid">
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <span className="-rotate-6 border-2 border-acid px-2 py-0.5 font-display text-base uppercase tracking-widest text-acid">
           {r.paidStamp}
         </span>
         <div>
           <p className="label">{b.receipt.paidNow}</p>
-          <p className="font-display text-3xl tabular-nums text-acid">
+          <p className="font-display text-xl tabular-nums text-acid">
             {formatCurrency(bill.payNow)}
           </p>
         </div>
         <div>
           <p className="label">{b.receipt.atVenue}</p>
-          <p className="font-display text-3xl tabular-nums">
+          <p className="font-display text-xl tabular-nums">
             {formatCurrency(bill.payAtVenue)}
           </p>
         </div>

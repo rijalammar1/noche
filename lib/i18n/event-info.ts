@@ -60,7 +60,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
     },
     common: {
       doors: "21:00",
-      address: "Jl. Nocturne No. 1",
+      address: "Jl. Noche No. 1",
       age: "18+ · valid ID required",
       dress: "Smart casual",
       notes: [
@@ -171,7 +171,7 @@ export const EVENT_INFO: Record<Locale, EventInfoText> = {
     },
     common: {
       doors: "21:00",
-      address: "Jl. Nocturne No. 1",
+      address: "Jl. Noche No. 1",
       age: "18+ · wajib membawa ID",
       dress: "Smart casual",
       notes: [

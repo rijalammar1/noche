@@ -37,4 +37,4 @@ export function changeQuantity(cart: Cart, itemId: string, delta: number, defaul
 export const setServingTime = (cart: Cart, itemId: string, time: string): Cart =>
   cart[itemId] ? { ...cart, [itemId]: { ...cart[itemId], time } } : cart;
 
-export const createBookingCode = () => `NCT-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;
+export const createBookingCode = () => `NCH-${Math.random().toString(36).slice(2, 7).toUpperCase()}`;

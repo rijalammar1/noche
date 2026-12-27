@@ -47,12 +47,12 @@ export default function TicketQr({ code }: { code: string }) {
       aria-label="Booking code pattern"
       shapeRendering="crispEdges"
     >
-      <rect x="-1" y="-1" width={N + 2} height={N + 2} fill="#fff" />
+      <rect x="-1" y="-1" width={N + 2} height={N + 2} fill="#f1f7f3" />
       {FINDERS.map(([x, y]) => (
         <g key={`${x}-${y}`}>
-          <rect x={x} y={y} width="7" height="7" fill="#070707" />
-          <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" />
-          <rect x={x + 2} y={y + 2} width="3" height="3" fill="#070707" />
+          <rect x={x} y={y} width="7" height="7" fill="#080f0f" />
+          <rect x={x + 1} y={y + 1} width="5" height="5" fill="#f1f7f3" />
+          <rect x={x + 2} y={y + 2} width="3" height="3" fill="#080f0f" />
         </g>
       ))}
       {cells.map(([x, y]) => (
@@ -62,7 +62,7 @@ export default function TicketQr({ code }: { code: string }) {
           y={y}
           width="1"
           height="1"
-          fill="#070707"
+          fill="#080f0f"
         />
       ))}
     </svg>

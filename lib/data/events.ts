@@ -169,7 +169,7 @@ export const EVENTS: NightEvent[] = [
     date: "2027-01-30",
     kind: "special",
     title: "Anniversary Night",
-    theme: "One year of NOCTURNE, all four zones open",
+    theme: "One year of NOCHE, all four zones open",
     ticket: "Rp 500.000 · tables only",
     lineup: [
       { dj: "Pale Static", start: "21:00", end: "22:30" },

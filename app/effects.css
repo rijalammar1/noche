@@ -78,7 +78,7 @@ html[data-age="denied"] .age-gate {
   background: radial-gradient(
     ellipse at center,
     transparent 35%,
-    rgb(7 7 7 / 0.55)
+    rgb(8 15 15 / 0.55)
   );
   transition: opacity 0.6s ease;
   pointer-events: none;
@@ -153,7 +153,7 @@ html[data-age="denied"] .age-gate {
 /* "How it works" cards: outlined numeral that lights up when the card is hovered */
 .ghost-num {
   color: transparent;
-  -webkit-text-stroke: 1px rgb(255 255 255 / 0.1);
+  -webkit-text-stroke: 1px rgb(241 247 243 / 0.1);
   transition:
     -webkit-text-stroke-color 0.3s ease,
     transform 0.5s ease;
@@ -174,7 +174,7 @@ html[data-age="denied"] .age-gate {
     repeating-linear-gradient(
       var(--angle),
       transparent 0 14px,
-      rgb(255 255 255 / 0.05) 14px 15px
+      rgb(241 247 243 / 0.05) 14px 15px
     ),
     var(--color-steel);
 }
@@ -281,7 +281,7 @@ html[data-age="denied"] .age-gate {
   animation-delay: -6s;
   background: linear-gradient(
     to bottom,
-    rgb(255 255 255 / 0.16),
+    rgb(241 247 243 / 0.16),
     transparent 72%
   );
 }
@@ -300,7 +300,7 @@ html[data-age="denied"] .age-gate {
   animation-delay: -11s;
   background: linear-gradient(
     to bottom,
-    rgb(255 255 255 / 0.16),
+    rgb(241 247 243 / 0.16),
     transparent 72%
   );
 }
@@ -318,8 +318,8 @@ html[data-age="denied"] .age-gate {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    linear-gradient(rgb(241 247 243 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(241 247 243 / 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(
     ellipse at 50% 35%,
@@ -396,7 +396,7 @@ html[data-age="denied"] .age-gate {
   background: rgb(10 10 10 / 0.72);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  border: 1px solid rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(241 247 243 / 0.1);
   transition:
     transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
     border-color 0.3s ease,
@@ -507,7 +507,7 @@ html[data-age="denied"] .age-gate {
 }
 .sv-cell-dim {
   background: transparent;
-  border-color: rgb(255 255 255 / 0.2);
+  border-color: rgb(241 247 243 / 0.2);
 }
 
 .sv-dot {
@@ -635,7 +635,7 @@ html[data-quality="lite"] .kenburns {
 .bd-beam:nth-child(4) {
   background: radial-gradient(
     ellipse 50% 100% at 50% 0%,
-    rgb(255 255 255 / 0.14),
+    rgb(241 247 243 / 0.14),
     transparent
   );
 }
@@ -652,47 +652,47 @@ html[data-quality="lite"] .kenburns {
   background-image:
     radial-gradient(
       circle at 8% 12%,
-      rgb(255 255 255 / 0.55) 0 1px,
+      rgb(241 247 243 / 0.55) 0 1px,
       transparent 1.7px
     ),
     radial-gradient(
       circle at 23% 64%,
-      rgb(255 255 255 / 0.4) 0 1.2px,
+      rgb(241 247 243 / 0.4) 0 1.2px,
       transparent 2px
     ),
     radial-gradient(
       circle at 37% 8%,
-      rgb(255 255 255 / 0.5) 0 1px,
+      rgb(241 247 243 / 0.5) 0 1px,
       transparent 1.7px
     ),
     radial-gradient(
       circle at 52% 47%,
-      rgb(255 255 255 / 0.35) 0 1.3px,
+      rgb(241 247 243 / 0.35) 0 1.3px,
       transparent 2.1px
     ),
     radial-gradient(
       circle at 61% 82%,
-      rgb(255 255 255 / 0.5) 0 1px,
+      rgb(241 247 243 / 0.5) 0 1px,
       transparent 1.7px
     ),
     radial-gradient(
       circle at 74% 21%,
-      rgb(255 255 255 / 0.4) 0 1.2px,
+      rgb(241 247 243 / 0.4) 0 1.2px,
       transparent 2px
     ),
     radial-gradient(
       circle at 88% 58%,
-      rgb(255 255 255 / 0.55) 0 1px,
+      rgb(241 247 243 / 0.55) 0 1px,
       transparent 1.7px
     ),
     radial-gradient(
       circle at 14% 38%,
-      rgb(255 255 255 / 0.35) 0 1.1px,
+      rgb(241 247 243 / 0.35) 0 1.1px,
       transparent 1.9px
     ),
     radial-gradient(
       circle at 95% 90%,
-      rgb(255 255 255 / 0.45) 0 1px,
+      rgb(241 247 243 / 0.45) 0 1px,
       transparent 1.7px
     ),
     radial-gradient(
@@ -770,7 +770,7 @@ html[data-quality="lite"] .kenburns {
   background: linear-gradient(
     to right,
     transparent,
-    rgb(255 255 255 / 0.14) 50%,
+    rgb(241 247 243 / 0.14) 50%,
     transparent
   );
 }
@@ -789,4 +789,11 @@ html[data-quality="lite"] .kenburns {
 /* The grain overlay must not animate: a full-screen layer repainting forever */
 .grain {
   animation: none !important;
+}
+
+/* Michroma is much wider than Anton: slightly tighter tracking for display text (base layer, so tracking-* classes still win) */
+@layer base {
+  .font-display {
+    letter-spacing: -0.02em;
+  }
 }

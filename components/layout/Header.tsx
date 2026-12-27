@@ -6,6 +6,7 @@ import type { StepId, WizardStepId } from "@/lib/constants";
 import { useI18n } from "@/lib/i18n";
 import { DETAILS } from "@/lib/i18n/details";
 import LanguageToggle from "./LanguageToggle";
+import Logo from "@/components/ui/Logo";
 
 interface HeaderProps {
   step: StepId;
@@ -39,8 +40,8 @@ export default function Header({ step, stepIndex, onNavigate }: HeaderProps) {
           : "border-transparent bg-transparent"
       }`}
     >
-      <Link href="/" className="font-display text-2xl tracking-wider">
-        NOCTURNE<span className="text-acid">.</span>
+      <Link href="/" aria-label="Noche">
+        <Logo />
       </Link>
 
       <div className="flex items-center gap-5">

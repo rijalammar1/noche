@@ -59,7 +59,7 @@ export default function SpecialPoster({
       onOpen({
         src: canvas.current.toDataURL("image/png"),
         alt,
-        filename: `nocturne-${promo.code ?? promo.key.replace(":", "-")}.png`,
+        filename: `noche-${promo.code ?? promo.key.replace(":", "-")}.png`,
       });
     }
   };

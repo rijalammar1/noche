@@ -54,7 +54,7 @@ export default function AgeGate() {
 
       <div className="max-w-xl text-center">
         <p className="font-display text-2xl tracking-wider">
-          NOCTURNE<span className="text-acid">.</span>
+          NOCHE<span className="text-acid">.</span>
         </p>
 
         {denied ? (

@@ -21,15 +21,15 @@ export default function Hero() {
           <p className="rise label !text-acid" style={stagger(0)}>
             {h.eyebrow}
           </p>
-          <h1 className="mt-6 font-display leading-[.9]">
+          <h1 className="mt-6 font-display leading-[1]">
             <span
-              className="rise block text-3xl md:text-5xl"
+              className="rise block text-2xl md:text-4xl"
               style={stagger(1)}
             >
               {h.welcome}
             </span>
             <span
-              className="rise mt-2 block text-6xl text-acid sm:text-8xl lg:text-[8rem] xl:text-[10rem]"
+              className="rise mt-3 block text-5xl text-acid sm:text-7xl lg:text-[5.5rem] xl:text-[7rem]"
               style={stagger(2)}
             >
               <ScrambleText text={h.name} />

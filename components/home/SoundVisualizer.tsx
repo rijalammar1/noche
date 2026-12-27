@@ -30,7 +30,7 @@ export default function SoundVisualizer() {
 
     const draw = (time: number) => {
       g.clearRect(0, 0, WIDTH, HEIGHT);
-      g.fillStyle = "#c6ff00";
+      g.fillStyle = "#16e365";
       const live = playing.current ? analyser.current : null;
       if (live) live.getByteFrequencyData(data);
 

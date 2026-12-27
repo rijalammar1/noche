@@ -1,9 +1,9 @@
 import { Vector3 } from "three";
 import type { TableStatus } from "@/lib/types";
 
-export const ACCENT = "#c6ff00";
+export const ACCENT = "#16e365";
 export const accentRgba = (opacity: number) => {
-  return `rgba(198, 255, 0, ${opacity})`;
+  return `rgba(22,227,101, ${opacity})`;
 };
 
 export const STATUS_COLORS: Record<TableStatus, string> = {
@@ -14,7 +14,7 @@ export const STATUS_COLORS: Record<TableStatus, string> = {
 };
 
 export const STATUS_LABEL_COLORS: Record<TableStatus, string> = {
-  available: "#ffffff",
+  available: "#f1f7f3",
   reserved: "#666666",
   small: "#666666",
   selected: ACCENT,

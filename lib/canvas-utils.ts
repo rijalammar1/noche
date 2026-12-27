@@ -71,9 +71,9 @@ export function drawCover(
 /** Dark gradient over a photo so light text stays readable. */
 export function shade(ctx: Ctx, width: number, height: number) {
   const gradient = ctx.createLinearGradient(0, 0, 0, height);
-  gradient.addColorStop(0, "rgba(7,7,7,.6)");
-  gradient.addColorStop(0.4, "rgba(7,7,7,.45)");
-  gradient.addColorStop(1, "rgba(7,7,7,.94)");
+  gradient.addColorStop(0, "rgba(8,15,15,.6)");
+  gradient.addColorStop(0.4, "rgba(8,15,15,.45)");
+  gradient.addColorStop(1, "rgba(8,15,15,.94)");
   ctx.fillStyle = gradient;
   ctx.fillRect(0, 0, width, height);
 }

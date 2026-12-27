@@ -245,7 +245,7 @@ export const en = {
     goodToKnow: "GOOD TO KNOW",
     faqTitle: "FAQ",
     facts: [
-      { label: "Address", value: "Jl. Nocturne No. 1" },
+      { label: "Address", value: "Jl. Noche No. 1" },
       { label: "Open", value: "Fri & Sat · 21:00 – 04:00" },
       { label: "Capacity", value: "600 guests" },
       { label: "Age", value: "18+ · valid ID" },
@@ -337,7 +337,7 @@ export const en = {
       ticket: "Rp 150.000",
     },
     e11: {
-      theme: "One year of NOCTURNE, all four zones open",
+      theme: "One year of NOCHE, all four zones open",
       ticket: "Rp 500.000 · tables only",
     },
   } as Record<string, EventText>,

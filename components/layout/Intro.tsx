@@ -4,10 +4,10 @@ import type { CSSProperties } from "react";
 import { AGE_EVENT } from "@/lib/age";
 import { useI18n } from "@/lib/i18n";
 
-const WORD = "NOCTURNE".split("");
+const WORD = "NOCHE".split("");
 const DURATION_MS = 1800;
 const EXIT_MS = 900;
-const STORAGE_KEY = "nocturne-intro-seen";
+const STORAGE_KEY = "noche-intro-seen";
 
 const stagger = (i: number) => ({ "--i": i }) as CSSProperties;
 

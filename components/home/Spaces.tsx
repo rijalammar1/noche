@@ -63,7 +63,7 @@ export default function Spaces() {
                     className="absolute inset-0"
                     style={{
                       background:
-                        "linear-gradient(to top, #070707 6%, rgb(7 7 7 / .5) 48%, rgb(7 7 7 / .2))",
+                        "linear-gradient(to top, #080f0f 6%, rgb(8 15 15 / .5) 48%, rgb(8 15 15 / .2))",
                     }}
                   />
                   <span className="relative flex items-start justify-between">

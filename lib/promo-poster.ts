@@ -11,7 +11,7 @@ import { promoPhoto } from "./data/poster-photos";
 import { formatDayMonth } from "./format";
 import type { Locale } from "./i18n/locale";
 import type { SpecialPromo } from "./promos";
-import { ACCENT, accentRgba } from "@/components/venue/constants";
+import { ACCENT, BASE, accentRgba } from "./theme";
 
 export const PROMO_POSTER_W = 1080;
 export const PROMO_POSTER_H = 1350;
@@ -31,30 +31,30 @@ interface Theme {
 /** Colourways used when there is no photo, cycled by position. */
 const THEMES: Theme[] = [
   {
-    bg: "#070707",
-    fg: "#ffffff",
+    bg: BASE.ink,
+    fg: BASE.light,
     accent: ACCENT,
-    onAccent: "#070707",
+    onAccent: BASE.ink,
     ring: accentRgba(0.16),
   },
   {
     bg: ACCENT,
-    fg: "#070707",
-    accent: "#070707",
+    fg: BASE.ink,
+    accent: BASE.ink,
     onAccent: ACCENT,
-    ring: "rgba(7,7,7,.12)",
+    ring: "rgba(8,15,15,.12)",
   },
   {
     bg: "#ffb020",
-    fg: "#070707",
-    accent: "#070707",
+    fg: BASE.ink,
+    accent: BASE.ink,
     onAccent: "#ffb020",
-    ring: "rgba(7,7,7,.12)",
+    ring: "rgba(8,15,15,.12)",
   },
 ];
 
 /** With a photo the text is always light; only the accent colour rotates between promos. */
-const PHOTO_ACCENTS = [ACCENT, "#ffffff", "#ffb020"];
+const PHOTO_ACCENTS = [ACCENT, BASE.light, "#ffb020"];
 
 export interface PromoPosterOptions {
   locale: Locale;
@@ -97,11 +97,11 @@ export async function drawPromoPoster(
 
   const theme: Theme = photo
     ? {
-        bg: "#070707",
-        fg: "#ffffff",
+        bg: BASE.ink,
+        fg: BASE.light,
         accent: PHOTO_ACCENTS[index % PHOTO_ACCENTS.length],
-        onAccent: "#070707",
-        ring: "rgba(255,255,255,.12)",
+        onAccent: BASE.ink,
+        ring: "rgba(241,247,243,.12)",
       }
     : THEMES[index % THEMES.length];
   const contentW = PROMO_POSTER_W - PAD * 2;
@@ -127,7 +127,7 @@ export async function drawPromoPoster(
   ctx.fillStyle = theme.fg;
   ctx.font = `44px ${display}`;
   spacing(ctx, 2);
-  ctx.fillText("NOCTURNE.", PAD, PAD + 40);
+  ctx.fillText("NOCHE.", PAD, PAD + 40);
 
   const { day, month } = formatDayMonth(promo.event.date, options.locale);
   ctx.textAlign = "right";
@@ -142,21 +142,24 @@ export async function drawPromoPoster(
   spacing(ctx, 8);
   ctx.fillText(promo.event.title.toUpperCase(), PAD, 280);
 
-  // title: as large as fits in three lines
+  // title: as large as fits, within three lines and with the widest word inside the margins
   spacing(ctx, 0);
   const title = promo.title.toUpperCase();
-  let size = 230;
+  let size = 170;
   let lines: string[] = [];
-  for (; size >= 80; size -= 8) {
+  for (; size >= 48; size -= 6) {
     ctx.font = `${size}px ${display}`;
     lines = wrap(ctx, title, contentW);
-    if (lines.length <= MAX_TITLE_LINES) break;
+    const widest = Math.max(
+      ...lines.map((line) => ctx.measureText(line).width),
+    );
+    if (lines.length <= MAX_TITLE_LINES && widest <= contentW) break;
   }
   ctx.fillStyle = theme.fg;
   let y = 330 + size;
   for (const line of lines) {
     ctx.fillText(line, PAD, y);
-    y += size * 0.95;
+    y += size * 1.05;
   }
 
   // description
@@ -167,7 +170,7 @@ export async function drawPromoPoster(
     .forEach((line, i) => ctx.fillText(line, PAD, y + 20 + i * 46));
   ctx.globalAlpha = 1;
 
-  // promo code banner
+  // promo code banner: the code shrinks until it fits
   if (promo.code) {
     ctx.fillStyle = theme.accent;
     ctx.fillRect(PAD, 1090, contentW, 120);
@@ -175,8 +178,13 @@ export async function drawPromoPoster(
     ctx.font = `600 20px ${text}`;
     spacing(ctx, 6);
     ctx.fillText(options.codeLabel.toUpperCase(), PAD + 28, 1128);
-    ctx.font = `76px ${display}`;
     spacing(ctx, 4);
+    let codeSize = 76;
+    for (; codeSize > 32; codeSize -= 4) {
+      ctx.font = `${codeSize}px ${display}`;
+      if (ctx.measureText(promo.code).width <= contentW - 56) break;
+    }
+    ctx.font = `${codeSize}px ${display}`;
     ctx.fillText(promo.code, PAD + 28, 1192);
   }
 

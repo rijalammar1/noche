@@ -74,7 +74,7 @@ export default function ReviewStep({
             className="absolute inset-0"
             style={{
               background:
-                "linear-gradient(to top, #070707 5%, rgb(7 7 7 / .55) 60%, rgb(7 7 7 / .35))",
+                "linear-gradient(to top, #080f0f 5%, rgb(8 15 15 / .55) 60%, rgb(8 15 15 / .35))",
             }}
           />
           <div className="relative p-6 pb-5">

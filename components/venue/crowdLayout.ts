@@ -17,7 +17,7 @@ export interface AvatarSpec {
 
 export const SHIRT_COLORS = [
   "#e8e8e8",
-  "#c6ff00",
+  "#16e365",
   "#ff4d4d",
   "#2ec4b6",
   "#ffb020",
