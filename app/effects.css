@@ -791,9 +791,101 @@ html[data-quality="lite"] .kenburns {
   animation: none !important;
 }
 
-/* Michroma is much wider than Anton: slightly tighter tracking for display text (base layer, so tracking-* classes still win) */
+/* ---- Michroma sizing ---- */
 @layer base {
   .font-display {
-    letter-spacing: -0.02em;
+    letter-spacing: 0;
+    word-spacing: 0.08em;
   }
+}
+
+/* The display face is much wider than the old condensed one: the largest heading sizes scale down
+   (text-4xl and below were tuned by hand). Same specificity per breakpoint, written from small to large. */
+.font-display.text-5xl {
+  font-size: 2.25rem;
+}
+.font-display.text-6xl {
+  font-size: 2.75rem;
+}
+.font-display.text-7xl {
+  font-size: 3.25rem;
+}
+.font-display.text-8xl {
+  font-size: 4.25rem;
+}
+.font-display.text-9xl {
+  font-size: 5.5rem;
+}
+@media (min-width: 40rem) {
+  .font-display.sm\:text-5xl {
+    font-size: 2.25rem;
+  }
+  .font-display.sm\:text-6xl {
+    font-size: 2.75rem;
+  }
+  .font-display.sm\:text-7xl {
+    font-size: 3.25rem;
+  }
+  .font-display.sm\:text-8xl {
+    font-size: 4.25rem;
+  }
+  .font-display.sm\:text-9xl {
+    font-size: 5.5rem;
+  }
+}
+@media (min-width: 48rem) {
+  .font-display.md\:text-5xl {
+    font-size: 2.25rem;
+  }
+  .font-display.md\:text-6xl {
+    font-size: 2.75rem;
+  }
+  .font-display.md\:text-7xl {
+    font-size: 3.25rem;
+  }
+  .font-display.md\:text-8xl {
+    font-size: 4.25rem;
+  }
+  .font-display.md\:text-9xl {
+    font-size: 5.5rem;
+  }
+}
+@media (min-width: 64rem) {
+  .font-display.lg\:text-5xl {
+    font-size: 2.25rem;
+  }
+  .font-display.lg\:text-6xl {
+    font-size: 2.75rem;
+  }
+  .font-display.lg\:text-7xl {
+    font-size: 3.25rem;
+  }
+  .font-display.lg\:text-8xl {
+    font-size: 4.25rem;
+  }
+  .font-display.lg\:text-9xl {
+    font-size: 5.5rem;
+  }
+}
+@media (min-width: 80rem) {
+  .font-display.xl\:text-5xl {
+    font-size: 2.25rem;
+  }
+  .font-display.xl\:text-6xl {
+    font-size: 2.75rem;
+  }
+  .font-display.xl\:text-7xl {
+    font-size: 3.25rem;
+  }
+  .font-display.xl\:text-8xl {
+    font-size: 4.25rem;
+  }
+  .font-display.xl\:text-9xl {
+    font-size: 5.5rem;
+  }
+}
+
+/* Headings set with leading-[.9x] (made for the condensed face) get more room between lines */
+.font-display[class*="leading-[.9"] {
+  line-height: 1.1;
 }

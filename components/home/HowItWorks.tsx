@@ -15,10 +15,7 @@ export default function HowItWorks() {
   const { ref, inView } = useInView<HTMLOListElement>(0.25);
 
   return (
-    <section
-      id="how"
-      className="scroll-mt-20 border-t border-white/10 px-5 py-20 md:px-10"
-    >
+    <section id="how" className="scroll-mt-20 px-5 py-20 md:px-10">
       <div className="mx-auto max-w-7xl">
         <Reveal>
           <p className="label !text-acid">{h.eyebrow}</p>
@@ -26,14 +23,17 @@ export default function HowItWorks() {
         <Heading
           first={h.title1}
           accent={h.title2}
-          className="mt-4 font-display text-5xl md:text-6xl"
+          className="mt-5 font-display text-5xl md:text-6xl"
         />
 
-        <ol ref={ref} className="relative mt-14 grid gap-4 md:grid-cols-4">
+        <ol
+          ref={ref}
+          className="relative mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-4"
+        >
           <span
             aria-hidden
             data-in={inView}
-            className="how-line absolute inset-x-0 -top-6 hidden h-px bg-acid md:block"
+            className="how-line absolute inset-x-0 -top-6 hidden h-px bg-acid lg:block"
           />
           {t.how.steps.map((step, i) => {
             const Icon = ICONS[i];
@@ -44,10 +44,10 @@ export default function HowItWorks() {
                 className="reveal"
                 style={{ transitionDelay: `${300 + i * 200}ms` }}
               >
-                <div className="group relative h-full overflow-hidden border border-white/10 p-6 transition duration-300 hover:-translate-y-1 hover:border-acid hover:bg-steel">
+                <div className="group relative flex h-full min-h-64 flex-col overflow-hidden border border-white/10 p-6 transition duration-300 hover:-translate-y-1 hover:border-acid hover:bg-steel">
                   <span
                     aria-hidden
-                    className="ghost-num pointer-events-none absolute -right-2 -top-6 select-none font-display text-[9rem] leading-none"
+                    className="ghost-num pointer-events-none absolute -right-3 -top-3 select-none font-display text-[6.5rem] leading-none"
                   >
                     {i + 1}
                   </span>
@@ -55,7 +55,7 @@ export default function HowItWorks() {
                     <Icon size={20} />
                   </span>
                   <p className="label relative mt-6 !text-acid">0{i + 1}</p>
-                  <h3 className="relative mt-1 font-display text-3xl leading-tight">
+                  <h3 className="relative mt-2 font-display text-xl leading-snug">
                     {step.title.toUpperCase()}
                   </h3>
                   <p className="relative mt-3 text-sm text-white/55">

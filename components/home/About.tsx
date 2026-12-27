@@ -24,10 +24,10 @@ export default function About() {
           <Heading
             first={a.title1}
             accent={a.title2}
-            className="mt-4 font-display text-5xl leading-[.95] md:text-7xl"
+            className="mt-5 font-display text-5xl leading-[.95] md:text-7xl"
           />
           <Reveal delay={150}>
-            <div className="mt-6 space-y-5 text-lg text-white/60">
+            <div className="mt-9 space-y-5 text-lg text-white/60">
               {a.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}

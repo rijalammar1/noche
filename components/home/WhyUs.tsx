@@ -29,18 +29,18 @@ export default function WhyUs() {
             accent={w.title2}
             className="font-display text-5xl leading-[.95] md:text-7xl"
           />
-          <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+          <ul className="mt-9 divide-y divide-white/10 border-y border-white/10">
             {w.items.map((item, i) => (
               <li key={item.title}>
                 <Reveal delay={i * 100} className="flex gap-5 py-6">
-                  <span className="font-display text-2xl text-acid">
+                  <span className="font-display text-xl text-acid">
                     0{i + 1}
                   </span>
                   <div>
-                    <h3 className="font-display text-2xl">
+                    <h3 className="font-display text-xl leading-snug">
                       {item.title.toUpperCase()}
                     </h3>
-                    <p className="mt-1 text-white/55">{item.text}</p>
+                    <p className="mt-1.5 text-white/55">{item.text}</p>
                   </div>
                 </Reveal>
               </li>
