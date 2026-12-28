@@ -1,5 +1,5 @@
 "use client";
-import { Check, Loader2 } from "lucide-react";
+import { Check, Loader2, Pencil } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { ApplyResult, Bill, PaymentMethod } from "@/lib/billing";
 import { EVENT_PHOTOS } from "@/lib/data/poster-photos";
@@ -64,7 +64,7 @@ export default function ReviewStep({
   return (
     <section className="grid gap-8 lg:grid-cols-2">
       {/* Summary, in the same ticket look as the confirmation */}
-      <div className="h-fit border border-white/10 bg-ink/70 backdrop-blur-md">
+      <div className="h-fit border border-white/10 bg-ink/70">
         <div className="relative overflow-hidden">
           {photo && (
             <BackdropImage src={photo} className="photo-grade opacity-50" />
@@ -86,7 +86,7 @@ export default function ReviewStep({
                 {splitBill ? d.splitYesShort : d.splitNoShort}
               </span>
             </div>
-            <h2 className="mt-3 font-display text-5xl leading-[.95]">
+            <h2 className="mt-3 font-display text-3xl leading-tight md:text-4xl">
               {event.title.toUpperCase()}
             </h2>
             <p className="mt-2 text-sm text-white/70">
@@ -96,29 +96,41 @@ export default function ReviewStep({
           </div>
         </div>
 
-        <dl className="grid grid-cols-2 gap-px border-y border-white/10 bg-white/10 sm:grid-cols-4">
+        {/* Values wrap to a second line instead of being cut off; table and name get the wider columns */}
+        <dl className="grid grid-cols-2 gap-px border-y border-white/10 bg-white/10 sm:grid-cols-[1.3fr_.6fr_.8fr_1.4fr]">
           {facts.map(([label, value]) => (
-            <div key={label} className="bg-ink px-4 py-3">
+            <div key={label} className="min-w-0 bg-ink px-4 py-3">
               <dt className="label">{label}</dt>
-              <dd className="mt-1 truncate font-display text-xl">{value}</dd>
+              <dd className="mt-1 break-words font-display text-sm leading-snug">
+                {value}
+              </dd>
             </div>
           ))}
         </dl>
 
         <div className="p-6">
-          <p className="label mb-3">{t.common.servingTimeline}</p>
-          <Timeline lines={lines} />
-          <button
-            onClick={onEditOrders}
-            disabled={paying}
-            className="btn btn-ghost mt-4"
-          >
-            {t.review.editOrders}
-          </button>
+          <div className="mb-4 flex items-center justify-between gap-3">
+            <p className="label">{t.common.servingTimeline}</p>
+            <button
+              onClick={onEditOrders}
+              disabled={paying}
+              className="btn btn-ghost !gap-2 !px-3 !py-2"
+            >
+              <Pencil size={13} /> {t.review.editOrders}
+            </button>
+          </div>
+
+          {lines.length > 0 ? (
+            <Timeline lines={lines} />
+          ) : (
+            <p className="border border-dashed border-white/20 px-4 py-5 text-center text-sm text-white/45">
+              {t.menuStep.emptyTimeline}
+            </p>
+          )}
         </div>
       </div>
 
-      <div className="grid h-fit gap-6 border border-white/10 bg-ink/70 p-6 backdrop-blur-md">
+      <div className="grid h-fit gap-6 border border-white/10 bg-ink/70 p-6">
         <CodeInput bill={bill} onApply={onApplyCode} onRemove={onRemoveCode} />
         <BillBreakdown bill={bill} />
         <PaymentMethods value={bill.method} onChange={onMethod} />
