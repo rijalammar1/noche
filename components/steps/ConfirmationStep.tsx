@@ -114,17 +114,20 @@ export default function ConfirmationStep({
                   {splitBill ? d.splitYesShort : d.splitNoShort}
                 </span>
               </div>
-              <h3 className="mt-3 font-display text-5xl leading-[.95] md:text-6xl">
+              <h3 className="mt-3 font-display text-3xl leading-tight md:text-4xl">
                 {event.title.toUpperCase()}
               </h3>
             </div>
           </div>
 
+          {/* Values may wrap to a second line (long names) instead of being cut off */}
           <dl className="grid grid-cols-2 gap-px border-y border-white/10 bg-white/10 sm:grid-cols-4">
             {facts.map(([label, value]) => (
-              <div key={label} className="bg-ink px-4 py-3">
+              <div key={label} className="min-w-0 bg-ink px-4 py-3">
                 <dt className="label">{label}</dt>
-                <dd className="mt-1 truncate font-display text-xl">{value}</dd>
+                <dd className="mt-1 break-words font-display text-sm leading-snug">
+                  {value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -151,12 +154,12 @@ export default function ConfirmationStep({
           )}
         </div>
 
-        <div className="flex flex-col items-center justify-center gap-3 border-t border-dashed border-acid/60 p-6 md:border-l md:border-t-0">
+        <div className="flex min-w-0 flex-col items-center justify-center gap-3 border-t border-dashed border-acid/60 p-5 md:border-l md:border-t-0">
           <TicketQr code={code} />
-          <span className="font-display text-3xl tracking-wider">
+          <span className="max-w-full text-center font-display text-base tracking-normal">
             <ScrambleText text={code} />
           </span>
-          <span className="label">{t.confirmed.showAtDoor}</span>
+          <span className="label text-center">{t.confirmed.showAtDoor}</span>
         </div>
       </div>
 
