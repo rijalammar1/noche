@@ -4,11 +4,13 @@ import { actAt, crowdAt } from "@/lib/crowd";
 import { EVENTS } from "@/lib/data";
 import { ZONE_IMAGES } from "@/lib/data/zone-images";
 import { useI18n } from "@/lib/i18n";
+import { DIORAMA } from "@/lib/i18n/diorama";
 import { VENUE_PAGE } from "@/lib/i18n/venue-page";
 import type { Zone } from "@/lib/types";
 import { ZONES } from "@/lib/zones";
 import NightSlider from "./NightSlider";
 import SectionHead from "./SectionHead";
+import ZoneDiorama from "./ZoneDiorama";
 import ZonePanel from "./ZonePanel";
 import ZonePlan from "./ZonePlan";
 import ZoneShowcase from "./ZoneShowcase";
@@ -19,8 +21,10 @@ const PEAK_MINUTE = 4 * 60; // 01:00
 export default function VenueStory() {
   const { t, locale } = useI18n();
   const v = VENUE_PAGE[locale].zones;
+  const d = DIORAMA[locale];
   const [activeId, setActiveId] = useState<Zone>(ZONES[0].id);
   const [minute, setMinute] = useState(PEAK_MINUTE);
+  const [view, setView] = useState<"3d" | "2d">("3d");
 
   const zone = ZONES.find((z) => z.id === activeId) ?? ZONES[0];
 
@@ -48,13 +52,37 @@ export default function VenueStory() {
       {/* From lg up the whole block is one screen tall and nothing inside it scrolls: plan on the left,
           zone photos and details on the right. Below lg it simply stacks. */}
       <div className="grid gap-5 lg:h-[clamp(30rem,calc(100svh-14.5rem),42rem)] lg:grid-cols-[1fr_1.15fr]">
-        <div className="flex min-h-0 flex-col border border-white/10 bg-ink/80 p-3 backdrop-blur-md">
-          <div className="aspect-[28/26] w-full bg-black lg:aspect-auto lg:min-h-0 lg:flex-1">
-            <ZonePlan
-              active={zone.id}
-              onSelect={setActiveId}
-              density={density}
-            />
+        <div className="flex min-h-0 flex-col border border-white/10 bg-ink/80 p-3">
+          <div className="relative aspect-[28/26] w-full bg-black lg:aspect-auto lg:min-h-0 lg:flex-1">
+            {view === "3d" ? (
+              <ZoneDiorama
+                active={zone.id}
+                onSelect={setActiveId}
+                density={density}
+              />
+            ) : (
+              <ZonePlan
+                active={zone.id}
+                onSelect={setActiveId}
+                density={density}
+              />
+            )}
+
+            <div className="absolute left-3 top-3 z-10 flex border border-white/15 bg-ink/80">
+              {(["3d", "2d"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setView(mode)}
+                  aria-pressed={view === mode}
+                  className={`px-3 py-1.5 font-display text-xs transition ${
+                    view === mode ? "bg-acid text-black" : "hover:text-acid"
+                  }`}
+                >
+                  {mode === "3d" ? d.view3d : d.view2d}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="mt-3 flex items-center gap-3 px-1">

@@ -889,3 +889,203 @@ html[data-quality="lite"] .kenburns {
 .font-display[class*="leading-[.9"] {
   line-height: 1.1;
 }
+
+/* ---- Zone diorama: isometric 3D plan on the venue page (CSS 3D, no WebGL) ---- */
+.zd {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  container-type: size;
+  touch-action: pan-y; /* the page can still scroll vertically on touch; horizontal drags rotate */
+  cursor: grab;
+  user-select: none;
+  --rx: 52deg;
+  --rz: -32deg;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    color-mix(in srgb, var(--color-acid) 9%, transparent),
+    transparent 70%
+  );
+}
+.zd[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+/* --u is one plan unit in pixels: the scene always fits the box, whatever its size */
+.zd-stage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  perspective: 1500px;
+  --u: min(calc(100cqw / 40), calc(100cqh / 32));
+}
+.zd-world {
+  position: relative;
+  width: calc(28 * var(--u));
+  height: calc(26 * var(--u));
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx)) rotateZ(var(--rz));
+  will-change: transform;
+}
+.zd[data-easing="true"] .zd-world {
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.zd-floor {
+  position: absolute;
+  inset: 0;
+  background-color: #060c0c;
+  background-image:
+    linear-gradient(rgb(241 247 243 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(241 247 243 / 0.05) 1px, transparent 1px);
+  background-size: calc(2 * var(--u)) calc(2 * var(--u));
+  border: 1px solid rgb(241 247 243 / 0.14);
+}
+
+/* A block: four walls and a roof. Walls stand up from the floor (rotateX/rotateY 90deg); the roof is lifted by --h. */
+.zd-block {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--d) * var(--u));
+  transform-style: preserve-3d;
+}
+.zd-block[data-clickable="true"] {
+  cursor: pointer;
+}
+.zd-face {
+  position: absolute;
+  display: block;
+  transition:
+    height 0.5s ease,
+    width 0.5s ease,
+    transform 0.5s ease,
+    background-color 0.5s ease,
+    box-shadow 0.4s ease;
+}
+.zd-top {
+  inset: 0;
+  transform: translateZ(calc(var(--h) * var(--u)));
+  background: var(--top);
+}
+.zd-s {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: calc(var(--h) * var(--u));
+  transform-origin: top;
+  transform: rotateX(90deg);
+  background: var(--c-s);
+}
+.zd-n {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--h) * var(--u));
+  transform-origin: top;
+  transform: rotateX(90deg);
+  background: var(--c-n);
+}
+.zd-e {
+  left: 100%;
+  top: 0;
+  width: calc(var(--h) * var(--u));
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: var(--c-e);
+}
+.zd-w {
+  left: 0;
+  top: 0;
+  width: calc(var(--h) * var(--u));
+  height: 100%;
+  transform-origin: left;
+  transform: rotateY(-90deg);
+  background: var(--c-w);
+}
+
+.zd-block[data-active="true"] .zd-top {
+  box-shadow:
+    0 0 0 2px var(--color-acid),
+    0 0 calc(2 * var(--u))
+      color-mix(in srgb, var(--color-acid) 55%, transparent);
+}
+.zd-block[data-clickable="true"]:hover .zd-top {
+  filter: brightness(1.25);
+}
+
+/* Crowd: dots on the roof, more of them the busier the zone. Only the selected zone pulses. */
+.zd-dot {
+  position: absolute;
+  width: calc(0.55 * var(--u));
+  height: calc(0.55 * var(--u));
+  margin: calc(-0.275 * var(--u)) 0 0 calc(-0.275 * var(--u));
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--color-acid) 25%, transparent 72%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.zd-dot[data-on="true"] {
+  opacity: 0.95;
+}
+.zd-block[data-active="true"] .zd-dot[data-on="true"] {
+  animation: zd-pulse 2.4s ease-in-out infinite;
+}
+@keyframes zd-pulse {
+  50% {
+    transform: scale(1.7);
+  }
+}
+
+/* Zone label: floats above the block and always faces the camera (it undoes the world's rotation) */
+.zd-tag {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate3d(0, 0, calc((var(--h) + 1.8) * var(--u)))
+    rotateZ(calc(var(--rz) * -1)) rotateX(calc(var(--rx) * -1));
+  transition: transform 0.5s ease;
+}
+.zd-tag-btn {
+  display: block;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  cursor: pointer;
+  padding: 0.3em 0.7em;
+  font-size: clamp(9px, calc(0.8 * var(--u)), 13px);
+  line-height: 1.2;
+  color: var(--color-white);
+  background: rgb(8 15 15 / 0.82);
+  border: 1px solid rgb(241 247 243 / 0.25);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.zd-tag-btn:hover {
+  border-color: var(--color-acid);
+  color: var(--color-acid);
+}
+.zd-tag-active,
+.zd-tag-active:hover {
+  background: var(--color-acid);
+  color: #000;
+  border-color: var(--color-acid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zd-face,
+  .zd-tag,
+  .zd-world,
+  .zd-dot {
+    transition: none !important;
+  }
+  .zd-dot {
+    animation: none !important;
+  }
+}
