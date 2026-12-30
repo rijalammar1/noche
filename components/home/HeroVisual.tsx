@@ -1,6 +1,7 @@
 "use client";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import { preload } from "react-dom";
 import { useEffect, useState } from "react";
 import type { CSSProperties } from "react";
 import BackdropImage from "@/components/ui/BackdropImage";
@@ -24,6 +25,9 @@ function nextNight(now: number) {
 /** One large photo beside the hero title, with the countdown to the next night as a strip along its bottom edge. */
 export default function HeroVisual() {
   const { t, locale } = useI18n();
+  // This is the biggest image above the fold: start fetching it as early as possible.
+  preload(HERO_IMAGE.src, { as: "image", fetchPriority: "high" });
+
   // Start empty so server and client markup match; fill in after mount.
   const [now, setNow] = useState<number | null>(null);
 
@@ -79,7 +83,7 @@ export default function HeroVisual() {
                   <p className="leading-none">
                     <span
                       key={value}
-                      className="tick font-display text-3xl tabular-nums"
+                      className="tick font-display text-xl tabular-nums sm:text-2xl"
                     >
                       {pad(value)}
                     </span>

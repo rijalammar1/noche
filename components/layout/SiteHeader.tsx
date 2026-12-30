@@ -10,6 +10,7 @@ import { HOW } from "@/lib/i18n/how";
 import { MENU } from "@/lib/i18n/menu";
 import LanguageToggle from "./LanguageToggle";
 import Logo from "@/components/ui/Logo";
+import InstallButton from "./InstallButton";
 
 export default function SiteHeader() {
   const hiddenOnScroll = useHeaderHidden();
@@ -87,6 +88,7 @@ export default function SiteHeader() {
           <LanguageToggle />
           {/* On phones the booking button lives in the menu, so the header never overflows */}
           <div className="hidden sm:block">
+            <InstallButton className="mb-3" />
             <Link href="/book" className="btn btn-acid !py-2.5">
               {t.nav.book}
             </Link>

@@ -24,29 +24,40 @@ export default function Photo({
   const inner = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
 
+  // Parallax only runs while the photo is on (or near) the screen.
   useEffect(() => {
-    if (!speed || matchMedia("(prefers-reduced-motion: reduce)").matches)
+    const el = ref.current;
+    if (!speed || !el || matchMedia("(prefers-reduced-motion: reduce)").matches)
       return;
     let frame = 0;
+    let visible = false;
 
     const update = () => {
       frame = 0;
-      const box = ref.current?.getBoundingClientRect();
-      if (!box || !inner.current) return;
+      if (!inner.current) return;
+      const box = el.getBoundingClientRect();
       const offset =
         (box.top + box.height / 2 - window.innerHeight / 2) * speed;
       inner.current.style.transform = `translate3d(0, ${offset}px, 0) scale(1.2)`;
     };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    const request = () => {
+      if (visible && !frame) frame = requestAnimationFrame(update);
     };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting;
+        request();
+      },
+      { rootMargin: "25% 0px" },
+    );
 
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    observer.observe(el);
+    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("resize", request);
     return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      observer.disconnect();
+      window.removeEventListener("scroll", request);
+      window.removeEventListener("resize", request);
       cancelAnimationFrame(frame);
     };
   }, [speed, ref]);
@@ -65,6 +76,7 @@ export default function Photo({
                 src={src}
                 alt=""
                 loading="lazy"
+                decoding="async"
                 referrerPolicy="no-referrer"
                 onError={() => setFailed(true)}
                 className="photo-grade h-full w-full object-cover"

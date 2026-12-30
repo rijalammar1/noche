@@ -1089,3 +1089,18 @@ html[data-quality="lite"] .kenburns {
     animation: none !important;
   }
 }
+
+/* Route changes: the page fades in. Opacity only: a transform here would drag the fixed backdrop around. */
+.page-in {
+  animation: page-in 0.4s ease-out both;
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-in {
+    animation: none;
+  }
+}

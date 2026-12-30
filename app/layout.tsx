@@ -1,8 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Michroma } from "next/font/google";
+import { preconnect } from "react-dom";
 import AgeGate from "@/components/layout/AgeGate";
 import Intro from "@/components/layout/Intro";
 import Konami from "@/components/layout/Konami";
+import PwaRegister from "@/components/layout/PwaRegister";
 import MiniPlayer from "@/components/sound/MiniPlayer";
 import { SoundProvider } from "@/components/sound/SoundProvider";
 import { AGE_FLAG_SCRIPT } from "@/lib/age";
@@ -29,6 +31,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: DESCRIPTION,
+  applicationName: "Noche",
+  appleWebApp: {
+    capable: true,
+    title: "Noche",
+    statusBarStyle: "black-translucent",
+  },
+  formatDetection: { telephone: false },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -40,6 +49,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   themeColor: BASE.ink,
   colorScheme: "dark",
+  viewportFit: "cover",
 };
 
 /** Runs before first paint so returning visitors never see the intro flash. */
@@ -50,6 +60,10 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Open the connection to the photo host early (once without and once with CORS, for the poster canvases).
+  preconnect("https://images.unsplash.com");
+  preconnect("https://images.unsplash.com", { crossOrigin: "anonymous" });
+
   return (
     <html
       lang="en"
@@ -67,6 +81,7 @@ export default function RootLayout({
             <AgeGate />
             <Intro />
             <Konami />
+            <PwaRegister />
             <div aria-hidden className="grain" />
             {children}
             <MiniPlayer />
