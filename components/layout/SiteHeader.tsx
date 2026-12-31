@@ -8,9 +8,8 @@ import { useI18n } from "@/lib/i18n";
 import { HOME } from "@/lib/i18n/home";
 import { HOW } from "@/lib/i18n/how";
 import { MENU } from "@/lib/i18n/menu";
-import LanguageToggle from "./LanguageToggle";
-import Logo from "@/components/ui/Logo";
 import InstallButton from "./InstallButton";
+import LanguageToggle from "./LanguageToggle";
 
 export default function SiteHeader() {
   const hiddenOnScroll = useHeaderHidden();
@@ -72,7 +71,9 @@ export default function SiteHeader() {
         } ${solid ? "border-white/10 bg-ink/80 backdrop-blur-xl" : "border-transparent bg-transparent"}`}
       >
         <Link href="/" onClick={close} aria-label="Noche">
-          <Logo />
+          <span className="inline-flex items-center gap-2.5 font-display text-xl tracking-wider">
+            NOCHE<span className="-ml-2 text-acid">.</span>
+          </span>
         </Link>
 
         <nav className="flex items-center gap-4 sm:gap-7">
@@ -88,7 +89,6 @@ export default function SiteHeader() {
           <LanguageToggle />
           {/* On phones the booking button lives in the menu, so the header never overflows */}
           <div className="hidden sm:block">
-            <InstallButton className="mb-3" />
             <Link href="/book" className="btn btn-acid !py-2.5">
               {t.nav.book}
             </Link>
@@ -122,7 +122,7 @@ export default function SiteHeader() {
                 key={href}
                 href={href}
                 onClick={close}
-                className="rise flex items-baseline gap-4 border-b border-white/10 py-4 font-display text-4xl transition hover:text-acid"
+                className="rise flex items-baseline gap-4 border-b border-white/10 py-4 font-display text-2xl transition hover:text-acid"
                 style={{ "--i": i } as CSSProperties}
               >
                 <span className="label !text-acid">0{i + 1}</span>
@@ -130,14 +130,21 @@ export default function SiteHeader() {
               </Link>
             ))}
           </nav>
-          <Link
-            href="/book"
-            onClick={close}
-            className="btn btn-acid rise w-full justify-center"
+
+          <InstallButton className="mb-3" />
+
+          <div
+            className="rise"
             style={{ "--i": links.length } as CSSProperties}
           >
-            {t.nav.book}
-          </Link>
+            <Link
+              href="/book"
+              onClick={close}
+              className="btn btn-acid !flex w-full justify-center"
+            >
+              {t.nav.book}
+            </Link>
+          </div>
         </div>
       )}
     </>

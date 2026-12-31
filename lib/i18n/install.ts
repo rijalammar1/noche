@@ -1,13 +1,22 @@
 import type { Locale } from "./locale";
 
-export const INSTALL: Record<Locale, { install: string; ios: string }> = {
+export const INSTALL: Record<
+  Locale,
+  { install: string; ios: string; android: string; desktop: string }
+> = {
   en: {
     install: "Install app",
-    ios: "To install: Share → Add to Home Screen",
+    ios: "On iPhone: tap the Share button, then “Add to Home Screen”.",
+    android:
+      "Open the browser menu (⋮), then choose “Install app” or “Add to Home screen”.",
+    desktop: "Click the install icon at the right end of the address bar.",
   },
   id: {
     install: "Pasang aplikasi",
-    ios: "Untuk memasang: Bagikan → Tambah ke Layar Utama",
+    ios: "Di iPhone: ketuk tombol Bagikan, lalu pilih “Tambah ke Layar Utama”.",
+    android:
+      "Buka menu browser (⋮), lalu pilih “Pasang aplikasi” atau “Tambahkan ke layar utama”.",
+    desktop: "Klik ikon pasang di ujung kanan address bar.",
   },
 };
 

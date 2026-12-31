@@ -1,15 +1,20 @@
 "use client";
 import { Download } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { useI18n } from "@/lib/i18n";
+import { INSTALL } from "@/lib/i18n/install";
 import {
   clearInstallPrompt,
   getInstallPrompt,
   onInstallChange,
 } from "@/lib/install";
-import { useI18n } from "@/lib/i18n";
-import { INSTALL } from "@/lib/i18n/install";
 
-/** "Install app" where the browser offers it; a how-to line on iPhone (Safari has no install prompt); nothing otherwise. */
+type Platform = "ios" | "android" | "desktop";
+
+/**
+ * "Install app". With the browser's own prompt it installs right away; without one (iPhone, or before the
+ * browser considers the site installable) it opens a short how-to for the visitor's device. Hidden once installed.
+ */
 export default function InstallButton({
   className = "",
 }: {
@@ -22,30 +27,51 @@ export default function InstallButton({
     getInstallPrompt,
     () => null,
   );
-  const [ios, setIos] = useState(false);
+  const [platform, setPlatform] = useState<Platform>("android");
+  const [installed, setInstalled] = useState(false);
+  const [help, setHelp] = useState(false);
 
   useEffect(() => {
     const standalone =
       matchMedia("(display-mode: standalone)").matches ||
       (navigator as Navigator & { standalone?: boolean }).standalone === true;
-    setIos(!standalone && /iphone|ipad|ipod/i.test(navigator.userAgent));
+    setInstalled(standalone);
+    const ua = navigator.userAgent;
+    setPlatform(
+      /iphone|ipad|ipod/i.test(ua)
+        ? "ios"
+        : /android/i.test(ua)
+          ? "android"
+          : "desktop",
+    );
   }, []);
 
-  if (prompt) {
-    return (
+  if (installed) return null;
+
+  const onClick = async () => {
+    if (prompt) {
+      await prompt.prompt();
+      clearInstallPrompt();
+      return;
+    }
+    setHelp((open) => !open);
+  };
+
+  return (
+    <div className={className}>
       <button
         type="button"
-        onClick={async () => {
-          await prompt.prompt();
-          clearInstallPrompt();
-        }}
-        className={`btn btn-ghost w-full justify-center ${className}`}
+        onClick={onClick}
+        aria-expanded={prompt ? undefined : help}
+        className="btn btn-ghost w-full justify-center"
       >
         <Download size={14} /> {text.install}
       </button>
-    );
-  }
-  if (ios)
-    return <p className={`label text-center ${className}`}>{text.ios}</p>;
-  return null;
+      {help && !prompt && (
+        <p className="mt-3 border border-white/15 bg-ink/70 p-3 text-sm leading-relaxed text-white/75">
+          {text[platform]}
+        </p>
+      )}
+    </div>
+  );
 }

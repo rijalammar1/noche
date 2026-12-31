@@ -4,6 +4,7 @@ import { Eye, Lightbulb, Play, Square, Zap } from "lucide-react";
 import { TABLES } from "@/lib/data";
 import { formatCurrency } from "@/lib/format";
 import { useI18n } from "@/lib/i18n";
+import { DIORAMA } from "@/lib/i18n/diorama";
 import { TABLE_INFO } from "@/lib/i18n/tables";
 import { surchargePercent } from "@/lib/pricing";
 import type { Demand } from "@/lib/pricing";
@@ -37,11 +38,21 @@ export default function TableStep({
   onPick,
 }: TableStepProps) {
   const { t, locale } = useI18n();
+  const d = DIORAMA[locale];
+  const [view, setView] = useState<"3d" | "2d">("3d");
   const [seatView, setSeatView] = useState(false);
   const [lights, setLights] = useState<LightMode>("peak");
   const [touring, setTouring] = useState(false);
   const [tourStep, setTourStep] = useState(0);
+  const is3d = view === "3d";
 
+  const changeView = (next: "3d" | "2d") => {
+    if (next === "2d") {
+      setTouring(false);
+      setSeatView(false);
+    }
+    setView(next);
+  };
   const startTour = () => {
     setSeatView(false);
     setTourStep(0);
@@ -49,15 +60,23 @@ export default function TableStep({
   };
   const toggleSeatView = () => {
     setTouring(false);
+    // The seat view only exists in 3D: from the 2D plan, switch over and sit down.
+    if (!is3d) {
+      setView("3d");
+      setSeatView(true);
+      return;
+    }
     setSeatView((on) => !on);
   };
 
   const stop = t.tour[tourStep] ?? t.tour[0];
-  const hint = touring
-    ? t.table.hintTour
-    : seatView
-      ? t.table.hintSeat
-      : t.table.hintDefault;
+  const hint = !is3d
+    ? d.hint2d
+    : touring
+      ? t.table.hintTour
+      : seatView
+        ? t.table.hintSeat
+        : t.table.hintDefault;
   const note = table ? TABLE_INFO[locale].tables[table.id] : null;
 
   return (
@@ -65,68 +84,102 @@ export default function TableStep({
       <div>
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-display text-4xl">{t.table.title}</h2>
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setLights("house")}
-              aria-pressed={lights === "house"}
-              className={toggleClass(lights === "house")}
-            >
-              <Lightbulb size={14} /> {t.table.house}
-            </button>
-            <button
-              onClick={() => setLights("peak")}
-              aria-pressed={lights === "peak"}
-              className={toggleClass(lights === "peak")}
-            >
-              <Zap size={14} /> {t.table.peak}
-            </button>
-            <button
-              onClick={touring ? () => setTouring(false) : startTour}
-              className={toggleClass(touring)}
-            >
-              {touring ? <Square size={14} /> : <Play size={14} />}{" "}
-              {touring ? t.table.stopTour : t.table.tour}
-            </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {/* 3D scene or flat 2D plan */}
+            <div className="flex border border-white/15">
+              {(["3d", "2d"] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => changeView(mode)}
+                  aria-pressed={view === mode}
+                  className={`px-3 py-2 font-display text-xs transition ${
+                    view === mode ? "bg-acid text-black" : "hover:text-acid"
+                  }`}
+                >
+                  {mode === "3d" ? d.view3d : d.view2d}
+                </button>
+              ))}
+            </div>
+
+            {is3d && (
+              <>
+                <button
+                  onClick={() => setLights("house")}
+                  aria-pressed={lights === "house"}
+                  className={toggleClass(lights === "house")}
+                >
+                  <Lightbulb size={14} /> {t.table.house}
+                </button>
+                <button
+                  onClick={() => setLights("peak")}
+                  aria-pressed={lights === "peak"}
+                  className={toggleClass(lights === "peak")}
+                >
+                  <Zap size={14} /> {t.table.peak}
+                </button>
+                <button
+                  onClick={touring ? () => setTouring(false) : startTour}
+                  className={toggleClass(touring)}
+                >
+                  {touring ? <Square size={14} /> : <Play size={14} />}{" "}
+                  {touring ? t.table.stopTour : t.table.tour}
+                </button>
+              </>
+            )}
           </div>
         </div>
 
         <div className="relative h-[52vh] min-h-96 border border-white/10 bg-black">
-          <VenueScene
-            tables={TABLES}
-            statusOf={statusOf}
-            onPick={onPick}
-            seat={seatView ? table : null}
-            lights={lights}
-            tour={touring}
-            crowd={seatView || touring}
-            onTourStep={setTourStep}
-            onTourEnd={() => setTouring(false)}
-          />
-          <span aria-hidden className="hud hud-tl" />
-          <span aria-hidden className="hud hud-tr" />
-          <span aria-hidden className="hud hud-bl" />
-          <span aria-hidden className="hud hud-br" />
-          <span className="label pointer-events-none absolute left-4 top-4 flex items-center gap-2 bg-ink/70 px-2 py-1">
-            <i className="live-dot" /> 3D
-          </span>
-          <div
-            aria-label={t.table.minimap}
-            className="absolute bottom-3 left-3 aspect-[28/26] w-40 border border-white/15 bg-ink/85 md:w-52"
-          >
-            <FloorPlan tables={TABLES} statusOf={statusOf} onPick={onPick} />
-          </div>
-          {touring && (
-            <div
-              role="status"
-              className="absolute bottom-3 right-3 w-64 border border-acid/60 bg-ink/90 p-4"
-            >
-              <p className="label !text-acid">
-                {t.table.stop(tourStep + 1, t.tour.length)}
-              </p>
-              <p className="mt-1 font-display text-2xl">
-                {stop.title.toUpperCase()}
-              </p>
-              <p className="mt-1 text-sm text-white/60">{stop.text}</p>
+          {is3d ? (
+            <>
+              <VenueScene
+                tables={TABLES}
+                statusOf={statusOf}
+                onPick={onPick}
+                seat={seatView ? table : null}
+                lights={lights}
+                tour={touring}
+                crowd={seatView || touring}
+                onTourStep={setTourStep}
+                onTourEnd={() => setTouring(false)}
+              />
+              <span aria-hidden className="hud hud-tl" />
+              <span aria-hidden className="hud hud-tr" />
+              <span aria-hidden className="hud hud-bl" />
+              <span aria-hidden className="hud hud-br" />
+              <span className="label pointer-events-none absolute left-4 top-4 flex items-center gap-2 bg-ink/70 px-2 py-1">
+                <i className="live-dot" /> 3D
+              </span>
+              <div
+                aria-label={t.table.minimap}
+                className="absolute bottom-3 left-3 aspect-[28/26] w-40 border border-white/15 bg-ink/85 md:w-52"
+              >
+                <FloorPlan
+                  tables={TABLES}
+                  statusOf={statusOf}
+                  onPick={onPick}
+                />
+              </div>
+              {touring && (
+                <div
+                  role="status"
+                  className="absolute bottom-3 right-3 w-64 border border-acid/60 bg-ink/90 p-4"
+                >
+                  <p className="label !text-acid">
+                    {t.table.stop(tourStep + 1, t.tour.length)}
+                  </p>
+                  <p className="mt-1 font-display text-2xl">
+                    {stop.title.toUpperCase()}
+                  </p>
+                  <p className="mt-1 text-sm text-white/60">{stop.text}</p>
+                </div>
+              )}
+            </>
+          ) : (
+            /* Flat plan: the same floor plan as the minimap, large and selectable */
+            <div className="mx-auto h-full w-full max-w-[46rem] p-3 md:p-5">
+              <FloorPlan tables={TABLES} statusOf={statusOf} onPick={onPick} />
             </div>
           )}
         </div>
@@ -146,7 +199,7 @@ export default function TableStep({
         {table ? (
           <>
             <p className="label">{t.table.area(t.zoneShort[table.zone])}</p>
-            <h3 className="font-display text-7xl text-acid">{table.name}</h3>
+            <h3 className="font-display text-5xl text-acid">{table.name}</h3>
 
             {note && (
               <>
@@ -193,4 +246,3 @@ export default function TableStep({
     </section>
   );
 }
-VenueScene;

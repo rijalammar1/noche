@@ -6,6 +6,8 @@ interface DioramaText {
   reset: string;
   view3d: string;
   view2d: string;
+  /** Hint under the table picker while the 2D plan is shown. */
+  hint2d: string;
 }
 
 export const DIORAMA: Record<Locale, DioramaText> = {
@@ -15,6 +17,7 @@ export const DIORAMA: Record<Locale, DioramaText> = {
     reset: "Reset view",
     view3d: "3D",
     view2d: "2D",
+    hint2d: "Tap a table on the plan to select it",
   },
   id: {
     label: "Zona klub dalam 3D",
@@ -22,5 +25,6 @@ export const DIORAMA: Record<Locale, DioramaText> = {
     reset: "Atur ulang tampilan",
     view3d: "3D",
     view2d: "2D",
+    hint2d: "Ketuk meja di denah untuk memilihnya",
   },
 };

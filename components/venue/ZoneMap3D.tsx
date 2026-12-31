@@ -17,8 +17,7 @@ import { useI18n } from "@/lib/i18n";
 import { DIORAMA } from "@/lib/i18n/diorama";
 import type { Table, Zone } from "@/lib/types";
 import { ZONES } from "@/lib/zones";
-import ZoneDiorama from "./ZoneDiorama";
-
+import ZonePlan from "./ZonePlan";
 interface ZoneMap3DProps {
   active: Zone | null;
   onSelect: (zone: Zone) => void;
@@ -783,22 +782,47 @@ function MapCanvas(props: ZoneMap3DProps) {
 }
 
 /** If WebGL cannot start, the CSS diorama is shown instead. */
+/** If WebGL cannot start, the CSS diorama is shown instead, and the reason is logged. */
 class MapBoundary extends Component<
-  { fallback: ReactNode; children: ReactNode },
-  { failed: boolean }
+  { fallback: (message: string) => ReactNode; children: ReactNode },
+  { error: Error | null }
 > {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
+  state: { error: Error | null } = { error: null };
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+  componentDidCatch(error: Error) {
+    console.error(
+      "[ZoneMap3D] the WebGL map failed, showing the CSS diorama instead:",
+      error,
+    );
   }
   render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
+    return this.state.error
+      ? this.props.fallback(this.state.error.message)
+      : this.props.children;
   }
 }
 
 export default function ZoneMap3D(props: ZoneMap3DProps) {
   return (
-    <MapBoundary fallback={<ZoneDiorama {...props} />}>
+    <MapBoundary
+      fallback={(message) => {
+        const debug =
+          process.env.NODE_ENV !== "production" ||
+          window.location.search.includes("debug");
+        return (
+          <div className="relative h-full w-full">
+            <ZonePlan {...props} />
+            {debug && (
+              <p className="pointer-events-none absolute inset-x-3 bottom-3 z-10 line-clamp-3 bg-ink/90 p-2 text-[10px] text-red-300">
+                3D map error: {message}
+              </p>
+            )}
+          </div>
+        );
+      }}
+    >
       <MapCanvas {...props} />
     </MapBoundary>
   );

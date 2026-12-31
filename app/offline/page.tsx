@@ -12,9 +12,13 @@ export default function OfflinePage() {
         <p className="label !text-acid">{o.eyebrow}</p>
         <h1 className="mt-4 font-display text-3xl md:text-4xl">{o.title}</h1>
         <p className="mx-auto mt-4 max-w-sm text-white/60">{o.body}</p>
-        <a href="/" className="btn btn-acid mt-8">
+        <button
+          type="button"
+          onClick={() => window.location.reload()}
+          className="btn btn-acid mt-8"
+        >
           {o.retry}
-        </a>
+        </button>
       </div>
     </main>
   );
